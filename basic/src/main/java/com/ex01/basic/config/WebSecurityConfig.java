@@ -44,6 +44,8 @@ public class WebSecurityConfig {
                        .requestMatchers("/auth/**").permitAll()
                        .requestMatchers("/admin/**").hasRole("ADMIN")
                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**").permitAll()
+                       .requestMatchers(HttpMethod.GET, "/post/**").permitAll()
+                       .requestMatchers(HttpMethod.POST, "/post/**").authenticated()
                        .anyRequest().authenticated()
                )
                .addFilterBefore( jwtFilter , UsernamePasswordAuthenticationFilter.class )
